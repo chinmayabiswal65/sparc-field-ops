@@ -1,0 +1,91 @@
+<div class="matches-container animate-fade-in-up">
+  <div class="section-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <span class="material-icons">checklist</span>
+      </div>
+      <div>
+        <h2 class="section-title">Matching SOPs</h2>
+        <p class="section-subtitle">
+          AI-curated Standard Operating Procedures for your observation
+        </p>
+      </div>
+    </div>
+    <div class="matches-count">
+      <span class="count-number">{{ getTopMatches().length }}</span>
+      <span class="count-label">Matches Found</span>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="error-message animate-fade-in">
+      <span class="material-icons">error_outline</span>
+      <span>{{ error() }}</span>
+    </div>
+  }
+
+  <div class="matches-grid">
+    @for (match of getTopMatches(); track match.id; let i = $index) {
+      <mat-card class="match-card hover-lift" [style.animation-delay.ms]="i * 100">
+        <div class="card-ribbon">
+          <span class="ribbon-badge">{{ match.relevance_score.toFixed(1) }}%</span>
+        </div>
+
+        <mat-card-header>
+          <div class="match-header">
+            <div class="match-number">{{ '\#' }}{{ i + 1 }}</div>
+            <div class="match-info">
+              <mat-card-title class="match-title">{{ match.title }}</mat-card-title>
+              <mat-card-subtitle>
+                <mat-chip-set>
+                  <mat-chip class="category-chip">
+                    <span class="material-icons chip-icon">label</span>
+                    {{ match.category }}
+                  </mat-chip>
+                </mat-chip-set>
+              </mat-card-subtitle>
+            </div>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="evidence-container">
+            <div class="evidence-label">
+              <span class="material-icons">format_quote</span>
+              Evidence
+            </div>
+            <p class="evidence-snippet">{{ match.evidence_snippet }}</p>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="card-actions">
+          @if (loading() === match.id) {
+            <button mat-raised-button color="primary" class="action-btn" disabled>
+              <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+              <span>Generating...</span>
+            </button>
+          } @else {
+            <button
+              mat-raised-button
+              color="primary"
+              class="action-btn"
+              (click)="generateRecommendation(match)"
+              [disabled]="loading() !== null"
+            >
+              <span class="material-icons btn-icon">auto_awesome</span>
+              <span>Generate Recommendation</span>
+            </button>
+          }
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+
+  @if (recommendation() && selectedMatch()) {
+    <app-recommendation
+      [recommendation]="recommendation()!"
+      [matchTitle]="selectedMatch()!.title"
+      class="animate-scale-in"
+    />
+  }
+</div>

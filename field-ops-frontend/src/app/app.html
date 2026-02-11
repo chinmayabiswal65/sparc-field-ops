@@ -1,0 +1,45 @@
+<div class="app-container">
+  <nav class="premium-navbar glass-card">
+    <div class="navbar-content">
+      <div class="navbar-brand">
+        <div class="brand-icon">
+          <span class="material-icons">agriculture</span>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">{{ title() }}</h1>
+          <p class="brand-subtitle">AI-Powered Field Management</p>
+        </div>
+      </div>
+
+      <div class="navbar-links">
+        <button
+          mat-raised-button
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-btn"
+        >
+          <span class="material-icons">edit_note</span>
+          <span>Field Note</span>
+        </button>
+        <button mat-raised-button routerLink="/map" routerLinkActive="active" class="nav-btn">
+          <span class="material-icons">map</span>
+          <span>Map View</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+  <footer class="premium-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <span class="material-icons footer-icon">copyright</span>
+        2026 Field Operations System. Powered by AI.
+      </p>
+    </div>
+  </footer>
+</div>

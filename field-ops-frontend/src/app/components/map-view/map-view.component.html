@@ -1,0 +1,64 @@
+<div class="map-container">
+  <div class="map-hero">
+    <h1 class="map-title">Interactive Field Map</h1>
+    <p class="map-subtitle">Visualize your operations across all locations</p>
+  </div>
+
+  <mat-card class="map-card animate-fade-in-up">
+    <mat-card-header>
+      <div class="map-header">
+        <div class="header-icon-map">
+          <span class="material-icons">map</span>
+        </div>
+        <div>
+          <mat-card-title class="map-card-title">Live Operations Dashboard</mat-card-title>
+          <mat-card-subtitle class="map-card-subtitle">
+            <span class="material-icons subtitle-icon-sm">location_on</span>
+            {{ plots().length }} Active Plot{{ plots().length !== 1 ? 's' : '' }}
+          </mat-card-subtitle>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="map-wrapper">
+        <div id="map" class="premium-map"></div>
+
+        @if (loading()) {
+          <div class="loading-overlay">
+            <div class="loading-spinner-container">
+              <mat-spinner diameter="60" class="premium-spinner"></mat-spinner>
+              <div class="loading-pulse"></div>
+            </div>
+            <p class="loading-text">
+              <span class="material-icons loading-icon">satellite_alt</span>
+              Loading map data...
+            </p>
+          </div>
+        }
+
+        @if (error()) {
+          <div class="error-overlay animate-fade-in">
+            <div class="error-message">
+              <span class="material-icons">error_outline</span>
+              <div>
+                <strong>Unable to load map</strong>
+                <p>{{ error() }}</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (!loading() && plots().length === 0) {
+          <div class="no-data-overlay">
+            <div class="no-data">
+              <span class="material-icons no-data-icon">explore_off</span>
+              <h3>No Plots Available</h3>
+              <p>Start by submitting a field observation to see your plots on the map</p>
+            </div>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

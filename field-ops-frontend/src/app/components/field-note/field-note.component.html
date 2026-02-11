@@ -1,0 +1,109 @@
+<div class="container">
+  <div class="hero-section">
+    <h1 class="hero-title">Field Operations</h1>
+    <p class="hero-subtitle">Document observations and get AI-powered recommendations</p>
+  </div>
+
+  <mat-card class="observation-card animate-fade-in-up">
+    <mat-card-header>
+      <div class="card-header-content">
+        <div class="icon-wrapper">
+          <span class="material-icons">task_alt</span>
+        </div>
+        <div>
+          <mat-card-title class="premium-title">Field Observation</mat-card-title>
+          <mat-card-subtitle class="premium-subtitle"
+            >Capture detailed field insights</mat-card-subtitle
+          >
+        </div>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" #noteForm="ngForm" class="premium-form">
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width premium-field">
+            <mat-label>📝 Observation Details</mat-label>
+            <textarea
+              matInput
+              [(ngModel)]="observation"
+              name="observation"
+              rows="5"
+              placeholder="Describe what you observed in the field: soil conditions, crop health, pest activity, weather conditions..."
+              required
+              class="premium-textarea"
+            ></textarea>
+            <mat-hint>Be specific for better recommendations</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>🌍 Region</mat-label>
+            <mat-select [(ngModel)]="region" name="region" required [disabled]="loadingFilters()">
+              @if (loadingFilters()) {
+                <mat-option disabled>
+                  <span class="loading-text">⏳ Loading regions...</span>
+                </mat-option>
+              } @else {
+                @for (r of regions(); track r) {
+                  <mat-option [value]="r">{{ r }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>🌾 Crop Type</mat-label>
+            <mat-select
+              [(ngModel)]="cropType"
+              name="cropType"
+              required
+              [disabled]="loadingFilters()"
+            >
+              @if (loadingFilters()) {
+                <mat-option disabled>
+                  <span class="loading-text">⏳ Loading crop types...</span>
+                </mat-option>
+              } @else {
+                @for (crop of cropTypes(); track crop) {
+                  <mat-option [value]="crop">{{ crop }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          @if (loading()) {
+            <button mat-raised-button color="primary" type="submit" class="submit-btn" disabled>
+              <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+              <span>Processing...</span>
+            </button>
+          } @else {
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              class="submit-btn"
+              [disabled]="!noteForm.form.valid"
+            >
+              <span class="material-icons btn-icon">rocket_launch</span>
+              <span>Analyze & Find SOPs</span>
+            </button>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="error-message animate-fade-in">
+            <span class="material-icons">error</span>
+            <span>{{ error() }}</span>
+          </div>
+        }
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (response()) {
+    <app-sop-matches [noteId]="response()!.note_id" [matches]="response()!.matches" />
+  }
+</div>

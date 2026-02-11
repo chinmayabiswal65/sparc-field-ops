@@ -1,0 +1,86 @@
+<div class="recommendation-container">
+  <mat-card class="recommendation-card glass-card">
+    <div class="card-glow"></div>
+
+    <mat-card-header>
+      <div class="recommendation-header">
+        <div class="header-icon-lg">
+          <span class="material-icons">lightbulb</span>
+        </div>
+        <div class="header-text">
+          <mat-card-title class="recommendation-title">AI-Powered Recommendation</mat-card-title>
+          @if (matchTitle) {
+            <mat-card-subtitle class="recommendation-subtitle">
+              <span class="material-icons subtitle-icon">description</span>
+              Based on: <strong>{{ matchTitle }}</strong>
+            </mat-card-subtitle>
+          }
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (recommendation.fallback_used) {
+        <div class="fallback-badge">
+          <mat-chip-set>
+            <mat-chip class="fallback-chip">
+              <span class="material-icons chip-icon-sm">info</span>
+              Fallback Mode Active
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      }
+
+      <div class="recommendations-section">
+        <div class="section-header-sm">
+          <span class="material-icons">playlist_add_check</span>
+          <h3>Actionable Steps</h3>
+        </div>
+        <div class="recommendations-list">
+          @for (bullet of recommendation.recommendation_bullets; track $index) {
+            <div class="recommendation-item" [style.animation-delay.ms]="$index * 100">
+              <div class="item-number">{{ $index + 1 }}</div>
+              <div class="item-content">
+                <p>{{ bullet }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <mat-divider class="premium-divider"></mat-divider>
+
+      <div class="citations-section">
+        <div class="section-header-sm">
+          <span class="material-icons">format_quote</span>
+          <h3>Source Citations</h3>
+        </div>
+        @if (recommendation.citations.length > 0) {
+          <div class="citations-grid">
+            @for (citation of recommendation.citations; track $index) {
+              <div class="citation-card" [style.animation-delay.ms]="($index + 3) * 100">
+                <div class="citation-header">
+                  <span class="citation-badge">Citation {{ $index + 1 }}</span>
+                  <span class="citation-range">
+                    <span class="material-icons range-icon">article</span>
+                    [{{ citation.char_range[0] }} - {{ citation.char_range[1] }}]
+                  </span>
+                </div>
+                <div class="citation-text">
+                  <span class="quote-mark start">“</span>
+                  {{ citation.text_quoted }}
+                  <span class="quote-mark end">”</span>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="no-citations">
+            <span class="material-icons">info_outline</span>
+            <p>No source citations available for this recommendation</p>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

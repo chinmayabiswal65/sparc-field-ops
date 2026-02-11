@@ -1,0 +1,308 @@
+.recommendation-container {
+  max-width: 1200px;
+  margin: var(--space-2xl) auto;
+  padding: 0 var(--space-md);
+  animation: scaleIn 0.5s ease-out both;
+}
+
+/* Premium Card */
+.recommendation-card {
+  position: relative;
+  overflow: visible;
+  border: 2px solid rgba(102, 126, 234, 0.2) !important;
+}
+
+.card-glow {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* Header */
+.recommendation-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.header-icon-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xl);
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-premium);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.header-icon-lg .material-icons {
+  font-size: 40px;
+  color: white;
+}
+
+.header-text {
+  flex: 1;
+}
+
+.recommendation-title {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  margin: 0 !important;
+  font-family: 'Poppins', sans-serif !important;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.recommendation-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem !important;
+  color: var(--color-text-secondary) !important;
+  margin-top: 8px !important;
+}
+
+.subtitle-icon {
+  font-size: 18px;
+}
+
+/* Fallback Badge */
+.fallback-badge {
+  margin-bottom: var(--space-lg);
+}
+
+.fallback-chip {
+  background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 12px 20px !important;
+  font-size: 0.95rem !important;
+}
+
+.chip-icon-sm {
+  font-size: 18px !important;
+  margin-right: 6px !important;
+}
+
+/* Sections */
+.recommendations-section,
+.citations-section {
+  margin: var(--space-xl) 0;
+}
+
+.section-header-sm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.section-header-sm .material-icons {
+  font-size: 28px;
+  color: var(--color-primary);
+}
+
+.section-header-sm h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Recommendations List */
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.recommendation-item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-radius: var(--radius-lg);
+  border-left: 5px solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  animation: slideInRight 0.5s ease-out both;
+}
+
+.recommendation-item:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.item-number {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--primary-gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+  font-family: 'Poppins', sans-serif;
+}
+
+.item-content p {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Divider */
+.premium-divider {
+  margin: var(--space-2xl) 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent) !important;
+  border: none !important;
+}
+
+/* Citations Grid */
+.citations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .citations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.citation-card {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.citation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.citation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.citation-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-full);
+  font-family: 'Poppins', sans-serif;
+}
+
+.citation-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}
+
+.range-icon {
+  font-size: 16px;
+}
+
+.citation-text {
+  position: relative;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.8;
+  padding: var(--space-md);
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: var(--radius-md);
+  font-style: italic;
+}
+
+.quote-mark {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-style: normal;
+  opacity: 0.4;
+}
+
+.quote-mark.start {
+  margin-right: 4px;
+}
+
+.quote-mark.end {
+  margin-left: 4px;
+}
+
+/* No Citations */
+.no-citations {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--color-text-muted);
+}
+
+.no-citations .material-icons {
+  font-size: 32px;
+  color: var(--color-text-muted);
+}
+
+.no-citations p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  font-style: italic;
+}

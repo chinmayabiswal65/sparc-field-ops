@@ -1,0 +1,411 @@
+.map-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  min-height: 100vh;
+}
+
+/* Map Hero */
+.map-hero {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+  margin-bottom: var(--space-xl);
+}
+
+.map-title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -1px;
+}
+
+.map-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* Map Card */
+.map-card {
+  overflow: visible;
+  border: 2px solid var(--glass-border) !important;
+  backdrop-filter: none !important;
+}
+
+.map-card:hover {
+  backdrop-filter: none !important;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.header-icon-map {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--success-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.header-icon-map .material-icons {
+  font-size: 36px;
+  color: white;
+}
+
+.map-card-title {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  margin: 0 !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.map-card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem !important;
+  color: var(--color-text-secondary) !important;
+  margin-top: 4px !important;
+}
+
+.subtitle-icon-sm {
+  font-size: 18px;
+}
+
+/* Premium Map */
+.map-wrapper {
+  position: relative;
+  height: 700px;
+  width: 100%;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.premium-map {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  overflow: hidden;
+  transition:
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+  will-change: auto;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.premium-map:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .map-wrapper {
+    height: 500px;
+  }
+
+  .map-title {
+    font-size: 2rem;
+  }
+}
+
+/* Overlays */
+.loading-overlay,
+.error-overlay,
+.no-data-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 249, 255, 0.98);
+  border-radius: var(--radius-lg);
+  z-index: 1000;
+  pointer-events: all;
+}
+
+/* Loading State */
+.loading-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.loading-spinner-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-pulse {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.2;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.premium-spinner {
+  z-index: 1;
+}
+
+.loading-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  color: var(--color-primary);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+.loading-icon {
+  font-size: 24px;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Message */
+.error-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+  border: 2px solid #ef5350;
+  border-radius: var(--radius-lg);
+  color: #c62828;
+  box-shadow: var(--shadow-md);
+  max-width: 500px;
+}
+
+.error-message .material-icons {
+  color: #ef5350;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.error-message strong {
+  display: block;
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.error-message p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* No Data */
+.no-data-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  border: 2px dashed rgba(102, 126, 234, 0.3);
+  max-width: 500px;
+}
+
+.no-data-icon {
+  font-size: 80px !important;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+  opacity: 0.5;
+}
+
+.no-data h3 {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+  font-family: 'Poppins', sans-serif;
+}
+
+.no-data p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  max-width: 400px;
+}
+
+/* Leaflet Popup Customization */
+:host ::ng-deep .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border: 2px solid var(--color-primary) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+:host ::ng-deep .leaflet-popup-tip {
+  border-top-color: var(--color-primary) !important;
+}
+
+:host ::ng-deep .plot-popup {
+  padding: var(--space-md);
+  min-width: 280px;
+}
+
+:host ::ng-deep .plot-popup h3 {
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:host ::ng-deep .plot-popup h3::before {
+  content: '🌿';
+  font-size: 1.5rem;
+}
+
+:host ::ng-deep .plot-popup p {
+  margin: var(--space-xs) 0;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:host ::ng-deep .plot-popup p strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  min-width: 100px;
+}
+
+:host ::ng-deep .plot-popup .observation-text {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-style: italic;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  margin: var(--space-xs) 0;
+  display: block;
+}
+
+:host ::ng-deep .plot-popup .timestamp {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: var(--space-xs) 0;
+  display: block;
+}
+
+:host ::ng-deep .plot-popup .recommendation-title {
+  background: var(--primary-gradient);
+  color: white;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  margin: var(--space-xs) 0;
+  display: block;
+}
+
+:host ::ng-deep .plot-popup .bullets-count {
+  font-size: 0.9rem;
+  color: var(--color-success);
+  font-weight: 600;
+  margin: var(--space-xs) 0;
+  display: block;
+}
+
+:host ::ng-deep .plot-popup p em {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+:host ::ng-deep .plot-popup ul {
+  margin: var(--space-sm) 0;
+  padding-left: var(--space-lg);
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl);
+}
+
+:host ::ng-deep .plot-popup li {
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+:host ::ng-deep .leaflet-container {
+  font-family: 'Inter', sans-serif !important;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+:host ::ng-deep .leaflet-tile-container {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+:host ::ng-deep .leaflet-zoom-animated {
+  will-change: transform;
+}
+
+:host ::ng-deep .leaflet-pane {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
