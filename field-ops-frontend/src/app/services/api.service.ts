@@ -25,7 +25,19 @@ export class ApiService {
 
   getRecommendation(noteId: string, docId: string): Observable<RecommendationResponse> {
     const params = new HttpParams().set('note_id', noteId).set('doc_id', docId);
-    return this.http.get<RecommendationResponse>(`${this.baseUrl}/recommendation`, { params });
+    return this.http.get<any>(`${this.baseUrl}/recommendation`, { params }).pipe(
+      map((response) => {
+        // Transform backend response to match frontend model
+        return {
+          recommendation_bullets: response.bullets.map((b: any) => b.text),
+          citations: response.citations.map((c: any) => ({
+            text_quoted: c.quoted_text,
+            char_range: c.source_char_range as [number, number],
+          })),
+          fallback_used: response.fallback_used,
+        };
+      }),
+    );
   }
 
   getSOPs(): Observable<SOPListResponse> {

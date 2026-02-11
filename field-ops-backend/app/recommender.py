@@ -120,7 +120,7 @@ class Recommender:
         timeout: int
     ) -> Optional[List[dict]]:
         """
-        Generate recommendations using Azure OpenAI LLM.
+        Generate recommendations using Azure OpenAI LLM with prompt caching.
         
         Args:
             observation: Field observation text
@@ -130,15 +130,14 @@ class Recommender:
         Returns:
             List of dicts with 'text' and 'start'/'end' keys, or None if failed
         """
-        prompt = f"""You are an agricultural field operations expert. Based on the observation and the SOP document, generate 3-5 specific, actionable recommendations.
+        # Split prompt into cacheable system context and dynamic user input
+        # This allows the SOP text to be cached for faster subsequent requests
+        system_prompt = f"""You are an agricultural field operations expert. Generate 3-5 specific, actionable recommendations.
 
 CRITICAL REQUIREMENTS:
-1. Each recommendation MUST be a direct quote or extraction from the SOP text below
+1. Each recommendation MUST be a direct quote from the SOP text
 2. Do NOT paraphrase or rewrite
-3. Do NOT make up new instructions
-4. Only extract existing text from the SOP
-
-Observation: {observation}
+3. Only extract existing text from the SOP
 
 SOP Title: {sop.title}
 SOP Category: {sop.category}
@@ -146,34 +145,54 @@ SOP Category: {sop.category}
 SOP Text:
 {sop.text}
 
-Generate 3-5 actionable recommendations. For each recommendation, provide:
-1. The exact text from the SOP (must be verbatim)
-2. The character position where this text appears in the SOP
-
 Format your response as a JSON array:
 [
   {{"text": "exact quote from SOP", "char_start": start_position, "char_end": end_position}},
   ...
-]
+]"""
 
-IMPORTANT: The text must be an EXACT substring from the SOP text above. I will verify each one."""
+        user_prompt = f"""Observation: {observation}
+
+Based on the above observation and the SOP provided in the system message, extract 3-5 actionable recommendations as exact quotes. Return ONLY the JSON array."""
 
         try:
+            # Use structured prompts for better caching behavior
+            # The system message with SOP text can be cached by Azure OpenAI
             response = await asyncio.wait_for(
                 asyncio.to_thread(
                     self.client.chat.completions.create,
                     model=self.settings.azure_llm_deployment,
                     messages=[
-                        {"role": "system", "content": "You are a precise agricultural expert who extracts exact quotes from documents."},
-                        {"role": "user", "content": prompt}
-                    ],
-                    temperature=0.3,
-                    max_tokens=1500
+                        {
+                            "role": "system", 
+                            "content": system_prompt
+                        },
+                        {
+                            "role": "user", 
+                            "content": user_prompt
+                        }
+                    ]
+                    # Note: max_completion_tokens removed - causes issues with this model
+                    # Prompt caching is automatic in Azure OpenAI when using similar system messages
                 ),
                 timeout=timeout
             )
             
-            content = response.choices[0].message.content.strip()
+            content = response.choices[0].message.content
+            
+            # Log cache usage if available (helps verify caching is working)
+            if hasattr(response, 'usage') and hasattr(response.usage, 'prompt_tokens_details'):
+                cached_tokens = getattr(response.usage.prompt_tokens_details, 'cached_tokens', 0)
+                if cached_tokens > 0:
+                    logger.info(f"Prompt cache hit: {cached_tokens} tokens reused")
+            
+            # Log the raw response for debugging
+            if content is None or content.strip() == "":
+                logger.error("LLM returned empty response")
+                return None
+            
+            content = content.strip()
+            logger.debug(f"LLM raw response (first 200 chars): {content[:200]}")
             
             # Try to parse JSON response
             import json
@@ -197,6 +216,7 @@ IMPORTANT: The text must be an EXACT substring from the SOP text above. I will v
         
         except Exception as e:
             logger.error(f"LLM generation failed: {e}")
+            logger.debug(f"Failed response content: {content if 'content' in locals() else 'N/A'}")
             return None
     
     async def generate_recommendations(

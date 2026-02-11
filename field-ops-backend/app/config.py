@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     
     # Recommendation Settings
     max_sop_matches: int = 5
-    recommendation_timeout: int = 30
+    recommendation_timeout: int = 90  # Increased for O1-series models
     min_relevance_threshold: float = 0.0
     
     class Config:
